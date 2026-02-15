@@ -12,8 +12,10 @@ import { topics, UNIT_COLORS } from "@/lib/topics-data";
 import { getProfile, getTopicProgress } from "@/lib/storage";
 import { IBCourse, COURSE_SHORT_LABELS, TopicProgress } from "@/types";
 import CourseSelector from "@/components/layout/CourseSelector";
+import { useTranslation } from "@/lib/i18n";
 
 export default function PracticeLanding() {
+  const { t } = useTranslation();
   const [selectedCourse, setSelectedCourse] = useState<IBCourse>("AA_SL");
   const [progressMap, setProgressMap] = useState<Map<string, TopicProgress>>(
     new Map()
@@ -44,11 +46,11 @@ export default function PracticeLanding() {
             <GraduationCap size={20} className="text-emerald-600" />
           </div>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-            Practice
+            {t.practice.title}
           </h1>
         </div>
         <p className="text-muted">
-          Choose a topic to start practicing. Problems come with step-by-step solutions.
+          {t.practice.subtitle}
         </p>
       </div>
 
@@ -56,7 +58,7 @@ export default function PracticeLanding() {
       <div className="bg-surface rounded-2xl border border-border p-4 flex items-center gap-4 flex-wrap">
         <div className="flex items-center gap-2 text-sm text-muted">
           <Filter size={16} />
-          <span className="font-medium">Course:</span>
+          <span className="font-medium">{t.common.course}:</span>
         </div>
         <CourseSelector
           selected={selectedCourse}
@@ -102,7 +104,7 @@ export default function PracticeLanding() {
                 {topic.description}
               </p>
               <div className="flex items-center gap-1 text-primary text-xs font-medium mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                Start practicing <ArrowRight size={12} />
+                {t.common.startPracticing} <ArrowRight size={12} />
               </div>
             </Link>
           );

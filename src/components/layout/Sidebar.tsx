@@ -7,26 +7,41 @@ import {
   BookOpen,
   MessageCircle,
   GraduationCap,
+  FileText,
+  Users,
+  Info,
   Menu,
   X,
+  Globe,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { useTranslation, type Locale } from "@/lib/i18n";
 
-const navItems = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/topics", label: "Topics", icon: BookOpen },
-  { href: "/practice", label: "Practice", icon: GraduationCap },
-  { href: "/chat", label: "AI Tutor", icon: MessageCircle },
+type NavKey = "dashboard" | "topics" | "practice" | "exams" | "tutors" | "aiTutor" | "about";
+
+const navItems: { href: string; labelKey: NavKey; icon: typeof LayoutDashboard }[] = [
+  { href: "/", labelKey: "dashboard", icon: LayoutDashboard },
+  { href: "/topics", labelKey: "topics", icon: BookOpen },
+  { href: "/practice", labelKey: "practice", icon: GraduationCap },
+  { href: "/exams", labelKey: "exams", icon: FileText },
+  { href: "/network", labelKey: "tutors", icon: Users },
+  { href: "/chat", labelKey: "aiTutor", icon: MessageCircle },
+  { href: "/about", labelKey: "about", icon: Info },
 ];
 
 export default function Sidebar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { t, locale, setLocale } = useTranslation();
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
+  };
+
+  const toggleLanguage = () => {
+    setLocale(locale === "en" ? "zh" : "en");
   };
 
   return (
@@ -65,9 +80,9 @@ export default function Sidebar() {
               </div>
               <div>
                 <h1 className="text-white font-bold text-lg tracking-tight">
-                  TomTor AI
+                  {t.common.appName}
                 </h1>
-                <p className="text-white/50 text-xs">IB Math Tutor · AISB</p>
+                <p className="text-white/50 text-xs">{t.common.tagline}</p>
               </div>
             </div>
           </Link>
@@ -91,7 +106,7 @@ export default function Sidebar() {
                 )}
               >
                 <Icon size={18} strokeWidth={active ? 2.5 : 2} />
-                {item.label}
+                {t.nav[item.labelKey]}
                 {active && (
                   <div className="ml-auto w-1.5 h-1.5 rounded-full bg-accent" />
                 )}
@@ -100,12 +115,26 @@ export default function Sidebar() {
           })}
         </nav>
 
+        {/* Language Switcher */}
+        <div className="px-3 pb-2">
+          <button
+            onClick={toggleLanguage}
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-white/60 hover:bg-white/8 hover:text-white/90 transition-all duration-200"
+          >
+            <Globe size={18} />
+            <span className="flex-1 text-left">{t.language.label}</span>
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white/80">
+              {locale === "en" ? t.language.zh : t.language.en}
+            </span>
+          </button>
+        </div>
+
         {/* Footer */}
         <div className="p-4 border-t border-white/10">
           <div className="bg-white/5 rounded-xl p-4">
-            <p className="text-accent text-xs font-semibold mb-1">AISB Edition</p>
+            <p className="text-accent text-xs font-semibold mb-1">{t.common.aisbEdition}</p>
             <p className="text-white/40 text-xs leading-relaxed">
-              Customized for American International School of Budapest students
+              {t.common.aisbCustomized}
             </p>
           </div>
         </div>

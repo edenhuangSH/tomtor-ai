@@ -15,16 +15,25 @@
 **Location:** Budapest, Hungary / Eindhoven, Netherlands
 **Website:** TBD
 
-### Founder
+### Founder Story
 
 **Tomi (Yihe) Tian** — Founder & CEO
 
 - Born in Budapest, Hungary in 2003 to Chinese immigrant parents
 - Second-generation immigrant; grew up in a family that runs their own business alongside his older sister
+- Attended the American International School of Budapest (AISB), navigating two cultures while deeply connected to his Chinese heritage
 - Currently a full-time student studying Applied Mathematics at Eindhoven University of Technology (TU/e), Netherlands
-- Works as a part-time math tutor outside of his studies
-- Motivated by his own experience as an immigrant student navigating two cultures — he wants to ensure that students from all backgrounds can overcome academic challenges with the help of AI
-- Core belief: "The best tutoring shouldn't depend on who you can afford to hire."
+- Works as a part-time IB Math tutor alongside his studies
+
+**The Personal Journey Behind TomTor AI:**
+
+Tomi grew up between two worlds — the Hungarian culture surrounding him and the Chinese heritage his family carried from home. His family ran a small business in Budapest, where he learned the value of hard work, resilience, and the power of education as a pathway to opportunity.
+
+As a part-time IB Math tutor during his university studies at TU/e, Tomi witnessed the tutoring gap firsthand. Many of his students — especially those from immigrant and non-affluent families — couldn't afford consistent private tutoring at €30–80+ per hour. Yet these were often the students who needed the most support navigating the rigorous IB Mathematics curriculum. The generic tools available (Khan Academy, ChatGPT, Photomath) weren't tailored to the IB syllabus, didn't track per-topic progress, and didn't adapt to individual student needs.
+
+Tomi realized that the combination of AI and thoughtful curriculum design could democratize access to quality math tutoring. He built TomTor AI — named as a playful twist on his own name — to give every IB student the patient, step-by-step guidance that he provides as a tutor, but available 24/7 and at a fraction of the cost.
+
+**Core belief:** "The best tutoring shouldn't depend on who you can afford to hire. Every student deserves a patient tutor who never gets frustrated, who explains things step-by-step, and who's available whenever they need help. That's what TomTor AI is."
 
 ### Problem Statement
 
@@ -32,15 +41,19 @@
 2. **Quality tutoring is expensive and scarce.** Private tutors charge €30–80+/hour in Budapest. International school students, especially those from immigrant or non-affluent families, often can't afford consistent help.
 3. **Generic tools miss the mark.** Existing platforms (Khan Academy, Photomath, ChatGPT) are not tailored to the IB syllabus, don't track per-topic progress, and don't adapt to individual student needs.
 4. **International school students face unique challenges.** Students at schools like AISB come from diverse cultural and linguistic backgrounds. They need patient, step-by-step explanations — not just answers.
+5. **Finding the right tutor is difficult.** Even when families can afford tutoring, matching students with the right tutor based on subject expertise, language compatibility, and availability is a fragmented and unreliable process.
+6. **Exam preparation is fragmented.** Students lack centralized access to past IB exam papers with intelligent analysis — topic distribution, difficulty breakdowns, study recommendations, and collaborative discussion are scattered across different resources.
 
 ### Solution
 
 **TomTor AI** is an AI-powered math tutoring web app purpose-built for IB students. It offers:
 
-- **Syllabus-aligned topic browser** — Complete IB Math AA & AI (SL + HL) curriculum, organized by unit and filterable by course
-- **AI-generated practice problems** — Unlimited problems at 3 difficulty levels (easy, medium, hard) with full step-by-step solutions rendered in proper mathematical notation (LaTeX/KaTeX)
-- **Conversational AI tutor** — Students can ask free-form math questions and receive clear, pedagogical explanations that show every step
-- **Progress tracking** — Dashboard with problems solved, accuracy rates, topic coverage, and study streaks
+- **Syllabus-aligned topic browser** — Complete IB Math AA & AI (SL + HL) curriculum, organized by the 5 IB units and filterable by course. Track completion status across all 22+ topics.
+- **AI-generated practice problems** — Curated problems at 3 difficulty levels (easy, medium, hard) with full step-by-step solutions rendered in proper mathematical notation (LaTeX/KaTeX).
+- **Conversational AI tutor** — Students can ask free-form math questions and receive clear, pedagogical explanations that show every step, using proper notation and guided reasoning.
+- **Progress tracking dashboard** — Track problems solved, accuracy rates, topic coverage, study streaks, and view personalized activity data.
+- **Practice exam module** — Browse past IB exam papers with AI-powered analysis including topic distribution, difficulty breakdown, key insights, study recommendations, common mistakes, and time management tips. Expandable per-question breakdowns with topic mapping and key concepts. Community discussion threads where tutors and students interact with nested replies and role badges.
+- **AI-powered tutor network** — Connect with expert IB Math tutors matched to individual learning needs. AI matching algorithm scores tutors (0–100%) based on course compatibility, specialty overlap with weak areas, language compatibility, availability, rating, and experience. Browse all tutors with search, specialty filters, and availability filters. Tutor profiles with bio, specialties, courses, rating, reviews, hourly rate, languages, badges, and response time.
 - **School-specific personalization** — Branded and customized for specific schools (starting with AISB)
 
 ### Target Market
@@ -70,9 +83,10 @@
 **Phase 1 (MVP/Validation):** Free for AISB students — gather usage data, testimonials, and iterate on product
 
 **Phase 2 (Monetization):**
-- **Freemium SaaS** — Free tier (limited problems/day, basic chat) + Premium tier (unlimited practice, full AI tutor, progress analytics)
+- **Freemium SaaS** — Free tier (limited problems/day, basic chat) + Premium tier (unlimited practice, full AI tutor, progress analytics, exam analysis, tutor matching)
 - Pricing: ~€9.99/month or €79.99/year per student
 - **School/Institution Licenses** — B2B bulk pricing for schools that want to offer TomTor to all students (~€5–15/student/year)
+- **Tutor network commission** — Platform fee on tutor bookings facilitated through the matching system
 
 **Phase 3 (Growth):**
 - Teacher dashboard add-on (premium B2B)
@@ -96,15 +110,16 @@
 | **Khan Academy** | Free, huge library | Not IB-specific, no AI tutor, no personalization |
 | **Photomath** | Photo-based solving | Answer-focused (not pedagogy), not curriculum-aligned |
 | **ChatGPT / Claude** | Powerful AI | Not structured, no syllabus tracking, no progress, no math rendering |
-| **Revision Village** | IB-specific | Expensive ($30+/mo), video-heavy, no AI interactivity |
+| **Revision Village** | IB-specific | Expensive ($30+/mo), video-heavy, no AI interactivity, no tutor matching |
 | **Mathway** | Step-by-step solver | Calculator tool not a tutor, no IB alignment |
 
 **TomTor's Competitive Moat:**
 1. **IB-first design** — Every feature is built around the IB syllabus structure
-2. **AI + curriculum integration** — The AI tutor has syllabus-aware context
+2. **AI + curriculum integration** — The AI tutor has syllabus-aware context; AI-powered exam analysis and tutor matching go beyond simple tooling
 3. **School-level personalization** — Branded, deployable per-school (B2B wedge)
 4. **Founder-market fit** — Tomi is an IB math tutor AND applied math student, living the problem daily
 5. **Price accessibility** — Designed to be affordable for international students from all backgrounds
+6. **Integrated ecosystem** — Practice, exams, AI tutoring, human tutor network, and progress tracking in one platform (competitors offer only one or two of these)
 
 ### Go-To-Market Strategy
 
@@ -126,17 +141,37 @@
 - Content marketing: IB exam prep blog, YouTube
 - Target: 2,000+ users across 20+ schools
 
+**Phase 4: Global Scale (Year 3+)**
+- Expand to 50,000+ IB students globally
+- Add A-Level and AP curricula
+- Launch Physics, Chemistry, and Economics modules
+- Teacher dashboard and analytics platform
+
 ### Technology & Product
 
-**Current Stack (MVP):**
+**Current Stack (Shipped MVP):**
 - Next.js 16 (React), TypeScript, Tailwind CSS
-- OpenAI API (GPT-4o-mini) for AI tutoring
+- OpenAI API (GPT-4o-mini) for AI tutoring & analysis
 - KaTeX for mathematical notation rendering
-- Browser local storage for progress tracking
+- Supabase for backend data storage & authentication
+- Lucide Icons for UI
 - Deployed on Vercel
 
+**Shipped Features (MVP):**
+- Dashboard with onboarding flow, stats cards, and quick actions
+- Topic browser with full IB Math syllabus (AA SL/HL, AI SL/HL) — 22+ topics across 5 units
+- Practice engine with curated problems, difficulty selector, step-by-step solutions in LaTeX
+- AI Tutor chat with OpenAI integration and mock response fallback
+- Progress tracking (attempts, streaks, accuracy per topic)
+- Practice Exam module with PDF viewer, AI analysis (topic distribution, difficulty, insights, recommendations), per-question breakdowns, and community discussion threads
+- Tutor Network with AI-powered matching algorithm (course, specialty, language, availability scoring), tutor profiles, search & filters, and 8 sample tutors across multiple languages and specialties
+- About page with full founder story, product features, roadmap, and values
+- Responsive sidebar navigation with all modules
+- AISB-branded UI with custom color theme
+- Automated test suite with coverage reporting
+
 **Planned Technical Roadmap:**
-- User authentication & cloud storage (Supabase)
+- User authentication & cloud storage (Supabase — in progress)
 - Spaced repetition algorithms
 - Teacher dashboard & analytics
 - Diagram/graph rendering
@@ -147,7 +182,7 @@
 
 | Name | Role | Background |
 |------|------|-----------|
-| Tomi (Yihe) Tian | Founder & CEO | Applied Math student at TU/e, part-time IB math tutor, second-gen immigrant in Budapest |
+| Tomi (Yihe) Tian | Founder & CEO | Applied Math student at TU/e, part-time IB math tutor, second-gen immigrant in Budapest. Built the full MVP personally. |
 | (Hiring) | CTO / Technical Co-founder | Full-stack engineer with EdTech or AI experience |
 | (Hiring) | Content Lead | IB Math teacher or examiner for curriculum accuracy |
 
@@ -171,6 +206,8 @@
 - **Topic coverage rate**
 - **Free-to-paid conversion rate**
 - **School adoption rate (B2B)**
+- **Tutor match acceptance rate**
+- **Exam module engagement (views, discussions)**
 - **Net Promoter Score (NPS)**
 
 ### Impact & Mission
@@ -192,25 +229,27 @@ Use the following prompt in NotebookLM after uploading this document as a source
 
 **Prompt:**
 
-> Based on the source material provided, generate a **complete, investor-ready Business Plan** for TomTor AI. Structure it with the following sections, and make it professional, compelling, and data-driven:
+> Based on the source material provided, generate a **complete, investor-ready Business Plan** for TomTor AI. **Start with the founder's personal story and the problem he experienced firsthand** — this narrative should anchor the entire document and make the reader emotionally invested before diving into the business details.
 >
-> 1. **Executive Summary** — One-page overview of the company, problem, solution, market, business model, and ask
-> 2. **Company Description** — Mission, vision, values, legal structure, and founder story (emphasize Tomi's unique background as a second-generation immigrant and IB math tutor)
-> 3. **Problem & Opportunity** — Detailed analysis of the pain points in IB math education, the tutoring gap, and why now is the right time (AI advances, post-COVID ed-tech adoption)
-> 4. **Solution & Product** — What TomTor AI does, key features, screenshots/descriptions of the MVP, and the user experience
-> 5. **Market Analysis** — TAM/SAM/SOM breakdown, target customer profiles, market trends in EdTech and AI tutoring
-> 6. **Competitive Analysis** — Landscape overview, positioning map, and TomTor's unfair advantages
-> 7. **Business Model & Pricing** — Revenue model (freemium + B2B school licenses), pricing tiers, unit economics
-> 8. **Go-To-Market Strategy** — Phased approach from AISB beachhead to European IB schools to global expansion
-> 9. **Marketing & Sales Strategy** — Channels, partnerships, content strategy, growth loops
-> 10. **Technology & Product Roadmap** — Current stack, planned features, technical milestones over 24 months
-> 11. **Team & Hiring Plan** — Current team, key hires needed, advisory board goals
+> Structure the plan as follows:
+>
+> 1. **Founder Story & Problem** — Open with Tomi's personal journey: a second-generation Chinese immigrant growing up in Budapest, navigating two cultures at AISB, studying Applied Math at TU/e, and working as an IB math tutor. Tell the story of how he saw students from immigrant and non-affluent families unable to afford quality tutoring while struggling with the rigorous IB curriculum. Lead naturally from his personal experience into the problem statement. Make the reader feel the problem before presenting the solution.
+> 2. **Executive Summary** — One-page overview of the company, problem, solution, market, business model, traction (shipped MVP with 6 modules), and ask
+> 3. **Solution & Product** — What TomTor AI does, all 6 key features (topic browser, practice engine, AI tutor, progress dashboard, practice exams with AI analysis, AI-powered tutor network), the user experience, and what makes it different from generic tools
+> 4. **Market Analysis** — TAM/SAM/SOM breakdown, target customer profiles, market trends in EdTech and AI tutoring
+> 5. **Competitive Analysis** — Landscape overview, positioning map, and TomTor's unfair advantages (IB-first design, integrated ecosystem, founder-market fit)
+> 6. **Business Model & Pricing** — Revenue model (freemium SaaS + B2B school licenses + tutor network commission), pricing tiers, unit economics
+> 7. **Go-To-Market Strategy** — 4-phase approach from AISB beachhead to Budapest to European IB schools to global expansion
+> 8. **Marketing & Sales Strategy** — Channels, school partnerships, content strategy, growth loops
+> 9. **Technology & Product Roadmap** — Current stack (Next.js 16, TypeScript, Supabase, OpenAI), shipped features, planned features, technical milestones over 24 months
+> 10. **Traction & Milestones** — What has already been built (full MVP with 6 working modules, automated test suite, Supabase backend integration), what validation exists
+> 11. **Team & Hiring Plan** — Tomi's background and what he's built solo, key hires needed (CTO, Content Lead), advisory board goals
 > 12. **Financial Projections** — 5-year revenue forecast, cost structure, break-even analysis, key assumptions
-> 13. **Funding Ask & Use of Funds** — Pre-seed raise amount, allocation breakdown, milestones the funding will unlock
+> 13. **Funding Ask & Use of Funds** — Pre-seed raise of €50K–€100K, allocation breakdown, milestones the funding will unlock
 > 14. **Risks & Mitigation** — Key risks (technical, market, regulatory) and how TomTor plans to address them
-> 15. **Impact & Social Mission** — How TomTor advances educational equity for international and immigrant students
-> 16. **Appendix** — Detailed IB syllabus coverage, user stories, technical architecture
+> 15. **Impact & Social Mission** — How TomTor advances educational equity for international and immigrant students. Circle back to Tomi's story and the students who inspired him.
+> 16. **Appendix** — Detailed IB syllabus coverage, user stories, technical architecture, feature screenshots
 >
-> **Tone:** Professional but passionate. This is a young founder with a personal connection to the problem. Balance data and storytelling. Make investors feel both the market opportunity and the mission.
+> **Tone:** Personal, authentic, and compelling. This is a young founder who is deeply connected to the problem he's solving — he lived it as a student, and he sees it daily as a tutor. Lead with story, back it up with data. Balance the emotional narrative of educational equity with hard market numbers and a clear path to revenue. Make investors feel both the mission and the opportunity.
 >
-> **Length:** 15–25 pages equivalent. Be thorough but concise — no fluff.
+> **Length:** 15–25 pages equivalent. Be thorough but concise — no fluff. The founder story should be vivid and specific, not generic.

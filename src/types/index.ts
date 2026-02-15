@@ -68,3 +68,100 @@ export interface UserProfile {
   name: string;
   setupComplete: boolean;
 }
+
+// ─── Exam Types ─────────────────────────────────────────────────
+export interface ExamPaper {
+  id: string;
+  title: string;
+  course: IBCourse;
+  paper: number; // Paper 1, 2, or 3
+  timezone: string; // TZ1 or TZ2
+  year: number;
+  pdfUrl: string;
+  totalMarks: number;
+  duration: string; // e.g. "2 hours"
+  sections: ExamSection[];
+  aiAnalysis: ExamAnalysis;
+}
+
+export interface ExamSection {
+  name: string;
+  questions: ExamQuestion[];
+}
+
+export interface ExamQuestion {
+  number: number;
+  topic: string;
+  subtopic: string;
+  marks: number;
+  difficulty: Difficulty;
+  description: string;
+  keyConceptsTested: string[];
+}
+
+export interface ExamAnalysis {
+  overallDifficulty: Difficulty;
+  difficultyBreakdown: { easy: number; medium: number; hard: number };
+  topicDistribution: { topic: string; percentage: number; marks: number }[];
+  keyInsights: string[];
+  studyRecommendations: string[];
+  commonMistakes: string[];
+  timeManagementTips: string[];
+}
+
+// ─── Tutor & Student Types ──────────────────────────────────────
+export type TutorSpecialty =
+  | "Algebra"
+  | "Functions"
+  | "Trigonometry"
+  | "Statistics"
+  | "Calculus"
+  | "Vectors"
+  | "Complex Numbers"
+  | "Proof";
+
+export interface Tutor {
+  id: string;
+  name: string;
+  avatar: string; // emoji or initials
+  bio: string;
+  specialties: TutorSpecialty[];
+  courses: IBCourse[];
+  rating: number; // 1-5
+  reviewCount: number;
+  yearsExperience: number;
+  availability: "available" | "busy" | "offline";
+  hourlyRate: number; // in USD
+  languages: string[];
+  badges: string[];
+  responseTime: string; // e.g. "< 1 hour"
+}
+
+export interface StudentProfile {
+  id: string;
+  name: string;
+  avatar: string;
+  course: IBCourse;
+  weakTopics: string[];
+  strongTopics: string[];
+  preferredLanguages: string[];
+  studyGoal: string;
+}
+
+export interface TutorMatch {
+  tutor: Tutor;
+  matchScore: number; // 0-100
+  matchReasons: string[];
+}
+
+// ─── Discussion Types ───────────────────────────────────────────
+export interface ExamDiscussion {
+  id: string;
+  examId: string;
+  questionNumber: number;
+  author: { name: string; avatar: string; role: "student" | "tutor" };
+  content: string;
+  timestamp: number;
+  likes: number;
+  replies: ExamDiscussion[];
+}

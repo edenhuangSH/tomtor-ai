@@ -19,8 +19,10 @@ import { generateProblem } from "@/lib/ai";
 import { saveAttempt, getTopicProgress } from "@/lib/storage";
 import { Difficulty, Problem, Topic, TopicProgress } from "@/types";
 import MathRenderer from "@/components/MathRenderer";
+import { useTranslation } from "@/lib/i18n";
 
 export default function PracticeSession() {
+  const { t } = useTranslation();
   const params = useParams();
   const topicId = params.topicId as string;
 
@@ -100,12 +102,18 @@ export default function PracticeSession() {
     setProgress(getTopicProgress(topicId));
   }
 
+  const difficultyLabels: Record<Difficulty, string> = {
+    easy: t.practice.easy,
+    medium: t.practice.medium,
+    hard: t.practice.hard,
+  };
+
   if (!topic) {
     return (
       <div className="p-8 text-center">
-        <p className="text-muted">Topic not found.</p>
+        <p className="text-muted">{t.practice.topicNotFound}</p>
         <Link href="/practice" className="text-primary hover:underline text-sm mt-2 inline-block">
-          ← Back to topics
+          ← {t.practice.backToTopics}
         </Link>
       </div>
     );
@@ -125,7 +133,7 @@ export default function PracticeSession() {
         className="inline-flex items-center gap-2 text-sm text-muted hover:text-primary transition-colors"
       >
         <ArrowLeft size={16} />
-        Back to topics
+        {t.practice.backToTopics}
       </Link>
 
       {/* Topic Header */}
@@ -140,7 +148,7 @@ export default function PracticeSession() {
                   colors.text
                 )}
               >
-                Unit {topic.unit}
+                {t.practice.unit} {topic.unit}
               </span>
               <span className="text-xs text-muted">{topic.unitName}</span>
             </div>
@@ -164,7 +172,7 @@ export default function PracticeSession() {
       {/* Difficulty Selector */}
       <div className="flex items-center gap-2">
         <Zap size={16} className="text-muted" />
-        <span className="text-sm font-medium text-muted">Difficulty:</span>
+        <span className="text-sm font-medium text-muted">{t.practice.difficulty}:</span>
         {(["easy", "medium", "hard"] as Difficulty[]).map((d) => (
           <button
             key={d}
@@ -180,7 +188,7 @@ export default function PracticeSession() {
                 : "bg-surface text-muted border border-border hover:bg-surface-hover"
             )}
           >
-            {d}
+            {difficultyLabels[d]}
           </button>
         ))}
       </div>
@@ -195,7 +203,7 @@ export default function PracticeSession() {
                 <span className="text-primary text-xs font-bold">Q</span>
               </div>
               <span className="text-sm font-medium text-muted">
-                Problem #{problemCount + 1}
+                {t.practice.problem} #{problemCount + 1}
               </span>
             </div>
 
@@ -213,7 +221,7 @@ export default function PracticeSession() {
                     type="text"
                     value={userAnswer}
                     onChange={(e) => setUserAnswer(e.target.value)}
-                    placeholder="Type your answer..."
+                    placeholder={t.practice.typeYourAnswer}
                     className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
                     onKeyDown={(e) => e.key === "Enter" && checkAnswer()}
                   />
@@ -227,7 +235,7 @@ export default function PracticeSession() {
                         : "bg-muted/30 cursor-not-allowed"
                     )}
                   >
-                    Check
+                    {t.practice.check}
                   </button>
                 </div>
 
@@ -236,7 +244,7 @@ export default function PracticeSession() {
                   className="flex items-center gap-2 text-sm text-muted hover:text-primary transition-colors"
                 >
                   <Lightbulb size={14} />
-                  Show solution
+                  {t.practice.showSolution}
                 </button>
               </>
             )}
@@ -263,10 +271,10 @@ export default function PracticeSession() {
                       result === "correct" ? "text-emerald-700" : "text-red-700"
                     )}
                   >
-                    {result === "correct" ? "Correct! 🎉" : "Not quite right"}
+                    {result === "correct" ? t.practice.correct : t.practice.notQuiteRight}
                   </p>
                   <p className="text-xs text-muted mt-0.5">
-                    The answer is: <strong>{problem.answer}</strong>
+                    {t.practice.theAnswerIs} <strong>{problem.answer}</strong>
                   </p>
                 </div>
               </div>
@@ -280,7 +288,7 @@ export default function PracticeSession() {
                 onClick={() => setShowSolution(!showSolution)}
                 className="w-full px-6 py-3 flex items-center justify-between text-sm font-medium text-primary hover:bg-surface-hover transition"
               >
-                <span>Step-by-Step Solution</span>
+                <span>{t.practice.stepByStepSolution}</span>
                 {showSolution ? (
                   <ChevronUp size={16} />
                 ) : (
@@ -305,7 +313,7 @@ export default function PracticeSession() {
           className="w-full flex items-center justify-center gap-2 py-4 bg-primary text-white rounded-2xl font-semibold hover:bg-primary-light transition-all shadow-md hover:shadow-lg animate-fade-in"
         >
           <RefreshCw size={18} />
-          Next Problem
+          {t.practice.nextProblem}
         </button>
       )}
     </div>

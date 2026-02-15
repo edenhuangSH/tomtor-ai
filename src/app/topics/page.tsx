@@ -13,8 +13,10 @@ import { topics, getTopicsByUnit, UNIT_COLORS } from "@/lib/topics-data";
 import { getProfile, getTopicProgress } from "@/lib/storage";
 import { IBCourse, COURSE_SHORT_LABELS, Topic, TopicProgress } from "@/types";
 import CourseSelector from "@/components/layout/CourseSelector";
+import { useTranslation } from "@/lib/i18n";
 
 export default function TopicsPage() {
+  const { t } = useTranslation();
   const [selectedCourse, setSelectedCourse] = useState<IBCourse>("AA_SL");
   const [progressMap, setProgressMap] = useState<Map<string, TopicProgress>>(
     new Map()
@@ -56,11 +58,11 @@ export default function TopicsPage() {
             <BookOpen size={20} className="text-primary" />
           </div>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-            IB Math Topics
+            {t.topics.title}
           </h1>
         </div>
         <p className="text-muted">
-          Browse the complete IB Mathematics syllabus. Select your course to see relevant topics.
+          {t.topics.subtitle}
         </p>
       </div>
 
@@ -68,7 +70,7 @@ export default function TopicsPage() {
       <div className="bg-surface rounded-2xl border border-border p-4 flex items-center gap-4 flex-wrap">
         <div className="flex items-center gap-2 text-sm text-muted">
           <Filter size={16} />
-          <span className="font-medium">Course:</span>
+          <span className="font-medium">{t.common.course}:</span>
         </div>
         <CourseSelector
           selected={selectedCourse}
@@ -103,7 +105,7 @@ export default function TopicsPage() {
                     {unitTopics[0].unitName}
                   </h2>
                   <span className="text-xs text-muted bg-background px-2 py-1 rounded-full">
-                    {unitTopics.length} topic{unitTopics.length !== 1 ? "s" : ""}
+                    {unitTopics.length} {unitTopics.length !== 1 ? t.topics.topics : t.topics.topic}
                   </span>
                 </div>
 
@@ -116,6 +118,7 @@ export default function TopicsPage() {
                       colors={colors}
                       progress={progressMap.get(topic.id)}
                       selectedCourse={selectedCourse}
+                      doneLabel={t.topics.done}
                     />
                   ))}
                 </div>
@@ -132,11 +135,13 @@ function TopicCard({
   colors,
   progress,
   selectedCourse,
+  doneLabel,
 }: {
   topic: Topic;
   colors: { bg: string; text: string; border: string };
   progress?: TopicProgress;
   selectedCourse: IBCourse;
+  doneLabel: string;
 }) {
   const hasPracticed = progress && progress.attempted > 0;
   const accuracy =
@@ -202,7 +207,7 @@ function TopicCard({
             <div className="text-right">
               <p className="text-xs font-semibold text-success">{accuracy}%</p>
               <p className="text-[10px] text-muted">
-                {progress!.attempted} done
+                {progress!.attempted} {doneLabel}
               </p>
             </div>
           )}

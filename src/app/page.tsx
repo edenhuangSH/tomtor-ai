@@ -11,14 +11,18 @@ import {
   Flame,
   ArrowRight,
   Sparkles,
+  FileText,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getProfile, saveProfile, getAllProgress, getStreak, getRecentActivity } from "@/lib/storage";
 import { topics } from "@/lib/topics-data";
 import { UserProfile, IBCourse, COURSE_LABELS } from "@/types";
 import CourseSelector from "@/components/layout/CourseSelector";
+import { useTranslation, tpl } from "@/lib/i18n";
 
 export default function Dashboard() {
+  const { t } = useTranslation();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [showSetup, setShowSetup] = useState(false);
   const [setupName, setSetupName] = useState("");
@@ -76,23 +80,23 @@ export default function Dashboard() {
               <span className="text-primary-dark font-bold text-2xl">T</span>
             </div>
             <h1 className="text-3xl font-bold text-foreground mb-2">
-              Welcome to TomTor AI
+              {t.onboarding.welcome}
             </h1>
             <p className="text-muted">
-              Your personal IB Math tutor — made for AISB students
+              {t.onboarding.subtitle}
             </p>
           </div>
 
           <div className="bg-surface rounded-2xl border border-border p-6 space-y-5 shadow-sm">
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                What&apos;s your name?
+                {t.onboarding.whatsYourName}
               </label>
               <input
                 type="text"
                 value={setupName}
                 onChange={(e) => setSetupName(e.target.value)}
-                placeholder="Enter your first name"
+                placeholder={t.onboarding.enterFirstName}
                 className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
                 onKeyDown={(e) => e.key === "Enter" && handleSetup()}
               />
@@ -100,7 +104,7 @@ export default function Dashboard() {
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                Which IB Math course are you taking?
+                {t.onboarding.whichCourse}
               </label>
               <CourseSelector selected={setupCourse} onChange={setSetupCourse} />
             </div>
@@ -115,7 +119,7 @@ export default function Dashboard() {
                   : "bg-muted/30 cursor-not-allowed"
               )}
             >
-              Get Started
+              {t.onboarding.getStarted}
             </button>
           </div>
         </div>
@@ -133,10 +137,10 @@ export default function Dashboard() {
       {/* Header */}
       <div className="animate-fade-in">
         <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-          Welcome back, {profile?.name}! 👋
+          {tpl(t.dashboard.welcomeBack, { name: profile?.name || "" })}
         </h1>
         <p className="text-muted mt-1">
-          {profile?.course ? COURSE_LABELS[profile.course] : ""} · AISB
+          {profile?.course ? COURSE_LABELS[profile.course] : ""} · {t.common.aisb}
         </p>
       </div>
 
@@ -144,28 +148,28 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 animate-slide-up">
         <StatCard
           icon={Target}
-          label="Problems Solved"
+          label={t.dashboard.problemsSolved}
           value={stats.totalAttempted}
           color="text-blue-600"
           bg="bg-blue-50"
         />
         <StatCard
           icon={TrendingUp}
-          label="Accuracy"
+          label={t.dashboard.accuracy}
           value={`${accuracy}%`}
           color="text-emerald-600"
           bg="bg-emerald-50"
         />
         <StatCard
           icon={Flame}
-          label="Day Streak"
+          label={t.dashboard.dayStreak}
           value={stats.streak}
           color="text-orange-600"
           bg="bg-orange-50"
         />
         <StatCard
           icon={BookOpen}
-          label="Topics Covered"
+          label={t.dashboard.topicsCovered}
           value={`${stats.topicsPracticed}/${topics.length}`}
           color="text-purple-600"
           bg="bg-purple-50"
@@ -177,23 +181,46 @@ export default function Dashboard() {
         <QuickAction
           href="/topics"
           icon={BookOpen}
-          title="Browse Topics"
-          description="Explore the full IB Math syllabus organized by unit"
+          title={t.dashboard.browseTopics}
+          description={t.dashboard.browseTopicsDesc}
           color="bg-primary"
+          goLabel={t.common.go}
         />
         <QuickAction
           href="/practice"
           icon={GraduationCap}
-          title="Start Practicing"
-          description="Jump into practice problems with step-by-step solutions"
+          title={t.dashboard.startPracticing}
+          description={t.dashboard.startPracticingDesc}
           color="bg-emerald-600"
+          goLabel={t.common.go}
         />
         <QuickAction
           href="/chat"
           icon={MessageCircle}
-          title="Ask AI Tutor"
-          description="Get instant help from your personal math tutor"
+          title={t.dashboard.askAiTutor}
+          description={t.dashboard.askAiTutorDesc}
           color="bg-accent-dark"
+          goLabel={t.common.go}
+        />
+      </div>
+
+      {/* New Feature Actions */}
+      <div className="grid md:grid-cols-2 gap-4">
+        <QuickAction
+          href="/exams"
+          icon={FileText}
+          title={t.dashboard.practiceExams}
+          description={t.dashboard.practiceExamsDesc}
+          color="bg-violet-600"
+          goLabel={t.common.go}
+        />
+        <QuickAction
+          href="/network"
+          icon={Users}
+          title={t.dashboard.tutorNetwork}
+          description={t.dashboard.tutorNetworkDesc}
+          color="bg-indigo-600"
+          goLabel={t.common.go}
         />
       </div>
 
@@ -206,18 +233,21 @@ export default function Dashboard() {
           <div>
             <h3 className="text-lg font-semibold mb-2">
               {stats.totalAttempted === 0
-                ? "Ready to start your IB Math journey?"
+                ? t.dashboard.readyToStart
                 : stats.streak >= 3
-                ? `Amazing! ${stats.streak}-day streak! 🔥`
-                : "Keep up the great work!"}
+                ? tpl(t.dashboard.amazingStreak, { streak: stats.streak })
+                : t.dashboard.keepUpGreatWork}
             </h3>
             <p className="text-white/70 text-sm leading-relaxed">
               {stats.totalAttempted === 0
-                ? "Pick a topic from the syllabus and solve your first practice problem. TomTor AI will guide you every step of the way."
-                : `You've solved ${stats.totalAttempted} problems across ${stats.topicsPracticed} topics. ${
+                ? t.dashboard.readyToStartDesc
+                : `${tpl(t.dashboard.solvedStats, {
+                    attempted: stats.totalAttempted,
+                    topics: stats.topicsPracticed,
+                  })}${
                     stats.recentCount > 0
-                      ? `This week alone, you practiced ${stats.recentCount} problems!`
-                      : "Try to practice a few problems today!"
+                      ? tpl(t.dashboard.thisWeekPracticed, { count: stats.recentCount })
+                      : t.dashboard.tryPracticeToday
                   }`}
             </p>
           </div>
@@ -259,12 +289,14 @@ function QuickAction({
   title,
   description,
   color,
+  goLabel,
 }: {
   href: string;
   icon: React.ComponentType<{ size?: number }>;
   title: string;
   description: string;
   color: string;
+  goLabel: string;
 }) {
   return (
     <Link
@@ -279,7 +311,7 @@ function QuickAction({
       </h3>
       <p className="text-sm text-muted leading-relaxed">{description}</p>
       <div className="flex items-center gap-1 text-primary text-sm font-medium mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
-        Go <ArrowRight size={14} />
+        {goLabel} <ArrowRight size={14} />
       </div>
     </Link>
   );
